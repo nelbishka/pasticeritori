@@ -1,16 +1,32 @@
-import React from 'react'
+"use client";
 
-const Header = () => {
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const close = () => setOpen(false);
   return (
-    <header className="flex justify-between items-center px-6 py-4 shadow-md bg-white sticky top-0 z-50">
-    <h1 className="text-xl font-bold tracking-wide"><a href='#'>Pasticeri Tori</a></h1>
-    <nav className="space-x-6 text-sm font-medium">
-      <a href="#menu" className="hover:text-[#8B5E3C]">Menu</a>
-      <a href="#reviews" className="hover:text-[#8B5E3C]">Reviews</a>
-      <a href="#contact" className="hover:text-[#8B5E3C]">Location</a>
-    </nav>
-  </header>
-  )
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${open ? "menu-open" : ""}`}>
+      <a href="#" className="brand" aria-label="Pasticeri Tori home">
+        <Image src="/logo.png" alt="Pasticeri Tori" width={1400} height={750} priority />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#story" onClick={close}>Story</a>
+        <a href="#selection" onClick={close}>Selection</a>
+        <a href="#visit" onClick={close}>Visit</a>
+      </nav>
+      <a href="#visit" className="header-cta">Berat, AL <span>↗</span></a>
+      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu"><i /><i /></button>
+    </header>
+  );
 }
-
-export default Header

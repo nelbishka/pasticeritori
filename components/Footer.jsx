@@ -1,12 +1,20 @@
-import React from 'react'
+import Image from "next/image";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-[#F5EBDD] text-center text-sm text-gray-600 py-6 mt-12">
-      <p>&copy; {new Date().getFullYear()} Pasticeri Tori — Berat, Albania</p>
-      {/* <p>Follow us on Instagram @pasticeritori</p> */}
+    <footer className="site-footer">
+      <div className="footer-top">
+        <p>One more sweet thing?</p>
+        <a href="#selection">See what’s on the counter <span>↗</span></a>
+      </div>
+      <div className="footer-brand">
+        <Image src="/logo.png" alt="Pasticeri Tori" width={1400} height={750} />
+      </div>
+      <div className="footer-bottom">
+        <p>Berat, Albania</p>
+        <p>Handmade with care since 1998</p>
+        <p>© {new Date().getFullYear()} Tori</p>
+      </div>
     </footer>
-  )
+  );
 }
-
-export default Footer

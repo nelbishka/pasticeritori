@@ -1,154 +1,196 @@
 "use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import GoogleReviews from "@/components/GoogleReviews";
 
-const GoogleReviews = dynamic(() => import("@/components/GoogleReviews"), {
-  ssr: false,
-  loading: () => <p>Loading reviews...</p>,
-});
-
-const menuItems = [
-  {
-    title: "Traditional Bakllava",
-    image: "/bakllava.png",
-    alt: "Traditional Bakllava",
-  },
-  {
-    title: "Zup",
-    image: "/zup.png",
-    alt: "Zup Tradicionale",
-  },
-  {
-    title: "Kasatë Speciale",
-    image: "/kasatspeciale.png",
-    alt: "Kasatë speciale",
-  },
-  {
-    title: "Rafaello Ball",
-    image: "/rafaelloball.png",
-    alt: "Rafaelo embelsir",
-  },
-  {
-    title: "Ice Cream",
-    image: "/icecream.png",
-    alt: "Akullore",
-  },
-  {
-    title: "Cherry Cake",
-    image: "/cherrycake.png",
-    alt: "Kek me qershi",
-  },
-  {
-    title: "Momblan",
-    image: "/momblan.png",
-    alt: "Momblan tradicional",
-  },
+const pastries = [
+  { name: "Bakllava", detail: "Walnut, filo, house syrup", image: "/bakllava.png", className: "product-wide" },
+  { name: "Kasatë Speciale", detail: "A Tori house signature", image: "/kasatspeciale.png" },
+  { name: "Rafaello Ball", detail: "Coconut, cream, almond", image: "/rafaelloball.png" },
+  { name: "Zup", detail: "The Albanian classic", image: "/zup.png", className: "product-tall" },
+  { name: "Cherry Cake", detail: "Dark cherry, soft sponge", image: "/cherrycake.png" },
+  { name: "Momblan", detail: "Chocolate, cream, nostalgia", image: "/momblan.png" },
+  { name: "Ice Cream", detail: "Cool, creamy, made for Berat", image: "/icecream.png" },
 ];
 
-export default function Home() {
+function ArrowIcon() {
   return (
-    <div>
-      {/* Hero Section */}
-      <section
-        className="relative min-h-[80vh] flex flex-col justify-center items-center text-center bg-cover bg-center opacity-80"
-        style={{ backgroundImage: "url('/tori-banner.webp')" }}
-      >
-        <div className="absolute inset-0 bg-black/75 z-0"></div>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="M5 12h13M13 6l6 6-6 6" />
+    </svg>
+  );
+}
 
-        <div className="relative z-10 px-4">
-          <h1 className="text-5xl font-bold mb-4 text-white drop-shadow-lg">
-            Sweet Moments, Freshly Baked
-          </h1>
-          <p className="text-lg max-w-xl text-white drop-shadow m-auto">
-            Discover Berat&apos;s best traditional and modern pastries — made with
-            love.
-          </p>
-          <a
-            href="#menu"
-            className="mt-6 inline-block bg-[#8B5E3C] text-white px-6 py-2 rounded-full hover:bg-[#6E4B2C] transition"
-          >
-            View Our Sweets
-          </a>
+function Reveal({ children, className = "", delay = 0 }) {
+  return <div className={`reveal ${className}`} style={{ "--delay": `${delay}ms` }}>{children}</div>;
+}
+
+export default function Home() {
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveals = root.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.14 }
+    );
+    reveals.forEach(item => observer.observe(item));
+
+    if (reduceMotion) {
+      reveals.forEach(item => item.classList.add("is-visible"));
+      return () => observer.disconnect();
+    }
+
+    let frame;
+    const updateScroll = () => {
+      frame = undefined;
+      root.style.setProperty("--scroll", window.scrollY.toString());
+      const hero = root.querySelector(".hero-visual");
+      if (hero && window.scrollY < window.innerHeight * 1.2) {
+        hero.style.transform = `translate3d(0, ${window.scrollY * 0.16}px, 0) scale(1.04)`;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateScroll);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-visual">
+          <Image src="/tori-banner.webp" alt="Pasticeri Tori storefront glowing in Berat at night" fill priority sizes="100vw" />
+        </div>
+        <div className="hero-shade" />
+        <div className="hero-grid">
+          <p className="eyebrow hero-kicker">Berat, Albania · Traditional sweets since 1998</p>
+          <div className="hero-copy">
+            <p className="hero-pretitle">Pastry and ice cream in Berat</p>
+            <h1 id="hero-title">Made in<br /><em>Berat.</em></h1>
+            <p className="hero-intro">A pastry shop for traditional Albanian sweets, handmade bakllava, fresh cakes and ice cream in the old neighbourhood of Berat.</p>
+          </div>
+          <a className="text-link hero-link" href="#selection">Discover our selection <ArrowIcon /></a>
+          <div className="scroll-cue" aria-hidden="true"><span>Scroll to taste</span><i /></div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="scroll-mt-26 py-16 px-6 bg-white text-center">
-        <h2 className="text-3xl font-semibold mb-4">About Us</h2>
-        <p className="max-w-2xl mx-auto text-gray-700">
-          At Pasticeri Tori, we blend tradition with trend. From the beloved
-          bakllava to modern mousse cakes, every bite is a piece of our passion,
-          born in the heart of Berat.
-        </p>
-      </section>
+      <main>
+        <section className="manifesto section-shell" id="story">
+          <Reveal className="section-index"><span>01</span><p>Our philosophy</p></Reveal>
+          <Reveal className="manifesto-copy" delay={80}>
+            <p className="display-copy">Some recipes belong to a place. Ours belong to <em>Berat.</em></p>
+          </Reveal>
+          <Reveal className="manifesto-body" delay={160}>
+            <p>At Tori, familiar flavours meet patient hands. We make every tray and every slice in small batches, using the recipes we grew up with.</p>
+            <a href="#visit" className="text-link dark-link">Find our shop <ArrowIcon /></a>
+          </Reveal>
+          <div className="seal" aria-hidden="true"><span>Handmade</span><strong>T</strong><span>Every day</span></div>
+        </section>
 
-      {/* Menu Preview Section */}
-      <section id="menu" className="scroll-mt-26 py-16 px-6 bg-[#F5EBDD] text-center">
-        <h2 className="text-3xl font-semibold mb-8">Our Sweets</h2>
+        <section className="selection" id="selection">
+          <div className="selection-head section-shell">
+            <Reveal className="section-index light"><span>02</span><p>From the counter</p></Reveal>
+            <Reveal delay={80}><h2>Today’s<br /><em>temptations</em></h2></Reveal>
+            <Reveal className="selection-note" delay={150}><p>Discover bakllava, Albanian sweets, cakes and ice cream. Our counter changes with the season and what looks irresistible that morning.</p></Reveal>
+          </div>
+          <div className="product-grid section-shell">
+            {pastries.map((item, index) => (
+              <Reveal key={item.name} className={`product-card ${item.className || ""}`} delay={(index % 3) * 80}>
+                <figure>
+                  <Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 100vw, 40vw" />
+                  <figcaption><span>{String(index + 1).padStart(2, "0")}</span></figcaption>
+                </figure>
+                <div className="product-meta"><h3>{item.name}</h3><p>{item.detail}</p></div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="marquee" aria-hidden="true"><div>BAKLLAVA · KASATË · ZUP · AKULLORE · MOMBLAN · BAKLLAVA · KASATË · ZUP · AKULLORE · MOMBLAN ·</div></div>
+        </section>
 
-        <Swiper
-          modules={[Navigation, Pagination]}
-          spaceBetween={20}
-          slidesPerView={1}
-          navigation
-          pagination={{ clickable: true }}
-          breakpoints={{
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-          className="max-w-6xl mx-auto"
-        >
-          {menuItems.map((item, index) => (
-            <SwiperSlide key={index}>
-              <div className="bg-white shadow rounded-xl p-4">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  width={400}
-                  height={240}
-                  className="rounded-lg mb-3 h-60 w-full object-cover"
-                  loading="lazy"
-                />
-                <h3 className="text-lg font-medium pb-5">{item.title}</h3>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-        <p className="text-lg max-w-xl m-auto pt-10">
-          Whether you&apos;re craving a sweet from your childhood or looking for the
-          next Instagram-worthy treat, we&apos;ve got it all — handmade, fresh, and
-          full of love.
-        </p>
-      </section>
+        <section className="craft section-shell">
+          <Reveal className="craft-image">
+            <Image src="/bakllava.png" alt="Fresh trays of handmade bakllava at Pasticeri Tori" fill sizes="(max-width: 800px) 100vw, 50vw" />
+          </Reveal>
+          <div className="craft-content">
+            <Reveal className="section-index"><span>03</span><p>The craft</p></Reveal>
+            <Reveal delay={80}><h2>Layer by layer.<br /><em>Day by day.</em></h2></Reveal>
+            <Reveal className="craft-copy" delay={150}>
+              <p>There are no shortcuts to the crisp, delicate layers of good bakllava. At our Berat pastry shop, every tray takes time, touch, and the confidence to know exactly when it is ready.</p>
+              <dl>
+                <div><dt>01</dt><dd>Prepared fresh</dd></div>
+                <div><dt>02</dt><dd>Finished by hand</dd></div>
+                <div><dt>03</dt><dd>Shared with joy</dd></div>
+              </dl>
+            </Reveal>
+          </div>
+        </section>
 
-      {/* Google Reviews */}
-      <section id="reviews" className="px-0 py-16 text-center bg-white">
-        <GoogleReviews />
-      </section>
+        <section className="quote-section">
+          <Reveal>
+            <p className="quote-mark">“</p>
+            <blockquote>Come for the bakllava.<br />Stay for <em>another.</em></blockquote>
+            <p className="quote-credit">A sweet stop in the heart of old Berat</p>
+          </Reveal>
+        </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="scroll-mt-26 px-6 bg-white text-center">
-        <h2 className="text-3xl font-semibold mb-4">Visit Us</h2>
-        <p className="text-gray-700">Located in the museum neighbourhood of Berat</p>
-        <p className="text-gray-700">📍 Rruga Antipatrea, Berat, Albania</p>
-        <div className="w-full h-[300px] md:h-[450px] mt-5">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.6206616293102!2d19.949329199999998!3d40.7043514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135aa39210fc41d3%3A0x45dca1b3006cbe9!2sPasti%C3%A7eri%20Tori%20Berat!5e0!3m2!1sen!2s!4v1745495125711!5m2!1sen!2s"
-            className="w-full h-full rounded-lg border-0"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Pasticeri Tori Map"
-          ></iframe>
-        </div>
-      </section>
+        <section className="reviews-section section-shell" id="reviews">
+          <div className="reviews-heading">
+            <Reveal className="section-index"><span>04</span><p>From our guests</p></Reveal>
+            <Reveal delay={80}><h2>Sweet words,<br /><em>kindly shared.</em></h2></Reveal>
+            <Reveal className="reviews-intro" delay={150}><p>Stories from the people who found us in Berat, stopped for one pastry, and often stayed for another.</p></Reveal>
+          </div>
+          <Reveal className="reviews-widget" delay={180}><GoogleReviews /></Reveal>
+        </section>
+
+        <section className="local-guide section-shell" aria-labelledby="local-guide-title">
+          <Reveal className="local-guide-title">
+            <p className="eyebrow">A sweet guide to Berat</p>
+            <h2 id="local-guide-title">What to try<br /><em>at Tori.</em></h2>
+          </Reveal>
+          <div className="local-guide-grid">
+            <Reveal delay={80}>
+              <span>01</span>
+              <h3>Traditional sweets in Berat</h3>
+              <p>Start with handmade bakllava, the Albanian classic layered with walnuts, crisp filo and house syrup.</p>
+            </Reveal>
+            <Reveal delay={140}>
+              <span>02</span>
+              <h3>Ice cream in Berat</h3>
+              <p>Cool down after exploring the old town with creamy ice cream served fresh from our counter.</p>
+            </Reveal>
+            <Reveal delay={200}>
+              <span>03</span>
+              <h3>Cakes and Albanian desserts</h3>
+              <p>Try zup, momblan, cherry cake and daily specialties made in small batches at Pasticeri Tori.</p>
+            </Reveal>
+          </div>
+          <Reveal className="local-guide-sq" delay={220}><p lang="sq">Ëmbëlsira tradicionale, bakllava dhe akullore në Berat.</p></Reveal>
+        </section>
+
+        <section className="visit" id="visit">
+          <div className="visit-copy">
+            <Reveal className="section-index light"><span>05</span><p>Come by</p></Reveal>
+            <Reveal delay={80}><h2>Meet us in<br /><em>the old town.</em></h2></Reveal>
+            <Reveal className="visit-details" delay={150}>
+              <address>Rruga Antipatrea<br />Berat, Albania</address>
+              <p>In the museum neighbourhood,<br />a few steps from the old city.</p>
+              <a className="button-link" href="https://maps.google.com/?q=Pasticeri+Tori+Berat" target="_blank" rel="noreferrer">Get directions <ArrowIcon /></a>
+            </Reveal>
+          </div>
+          <div className="visit-image">
+            <Image src="/tori-banner.png" alt="The welcoming entrance of Pasticeri Tori" fill sizes="(max-width: 800px) 100vw, 50vw" />
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
