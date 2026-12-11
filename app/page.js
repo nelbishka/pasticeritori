@@ -5,13 +5,13 @@ import { useEffect, useRef } from "react";
 import GoogleReviews from "@/components/GoogleReviews";
 
 const pastries = [
-  { name: "Bakllava", detail: "Walnut, filo, house syrup", image: "/bakllava.png", className: "product-wide" },
-  { name: "Kasatë Speciale", detail: "A Tori house signature", image: "/kasatspeciale.png" },
-  { name: "Rafaello Ball", detail: "Coconut, cream, almond", image: "/rafaelloball.png" },
-  { name: "Zup", detail: "The Albanian classic", image: "/zup.png", className: "product-tall" },
-  { name: "Cherry Cake", detail: "Dark cherry, soft sponge", image: "/cherrycake.png" },
-  { name: "Momblan", detail: "Chocolate, cream, nostalgia", image: "/momblan.png" },
-  { name: "Ice Cream", detail: "Cool, creamy, made for Berat", image: "/icecream.png" },
+  { name: "Bakllava", detail: "Walnut, filo, house syrup", image: "/bakllava.webp", className: "product-wide" },
+  { name: "Kasatë Speciale", detail: "A Tori house signature", image: "/kasatspeciale.webp" },
+  { name: "Rafaello Ball", detail: "Coconut, cream, almond", image: "/rafaelloball.webp" },
+  { name: "Zup", detail: "The Albanian classic", image: "/zup.webp", className: "product-tall" },
+  { name: "Cherry Cake", detail: "Dark cherry, soft sponge", image: "/cherrycake.webp" },
+  { name: "Momblan", detail: "Chocolate, cream, nostalgia", image: "/momblan.webp" },
+  { name: "Ice Cream", detail: "Cool, creamy, made for Berat", image: "/icecream.webp" },
 ];
 
 function ArrowIcon() {
@@ -118,7 +118,7 @@ export default function Home() {
 
         <section className="craft section-shell">
           <Reveal className="craft-image">
-            <Image src="/bakllava.png" alt="Fresh trays of handmade bakllava at Pasticeri Tori" fill sizes="(max-width: 800px) 100vw, 50vw" />
+            <Image src="/bakllava.webp" alt="Fresh trays of handmade bakllava at Pasticeri Tori" fill sizes="(max-width: 800px) 100vw, 50vw" />
           </Reveal>
           <div className="craft-content">
             <Reveal className="section-index"><span>03</span><p>The craft</p></Reveal>
@@ -187,7 +187,7 @@ export default function Home() {
             </Reveal>
           </div>
           <div className="visit-image">
-            <Image src="/tori-banner.png" alt="The welcoming entrance of Pasticeri Tori" fill sizes="(max-width: 800px) 100vw, 50vw" />
+            <Image src="/tori-banner.webp" alt="The welcoming entrance of Pasticeri Tori" fill sizes="(max-width: 800px) 100vw, 50vw" />
           </div>
         </section>
       </main>
