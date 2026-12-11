@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import GoogleReviews from "@/components/GoogleReviews";
+import Hero from "@/components/Hero";
 
 const pastries = [
   { name: "Bakllava", detail: "Walnut, filo, house syrup", image: "/bakllava.webp", className: "product-wide" },
@@ -39,49 +40,13 @@ export default function Home() {
     );
     reveals.forEach(item => observer.observe(item));
 
-    if (reduceMotion) {
-      reveals.forEach(item => item.classList.add("is-visible"));
-      return () => observer.disconnect();
-    }
-
-    let frame;
-    const updateScroll = () => {
-      frame = undefined;
-      root.style.setProperty("--scroll", window.scrollY.toString());
-      const hero = root.querySelector(".hero-visual");
-      if (hero && window.scrollY < window.innerHeight * 1.2) {
-        hero.style.transform = `translate3d(0, ${window.scrollY * 0.16}px, 0) scale(1.04)`;
-      }
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(updateScroll);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    if (reduceMotion) reveals.forEach(item => item.classList.add("is-visible"));
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div ref={rootRef}>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-visual">
-          <Image src="/tori-banner.webp" alt="Pasticeri Tori storefront glowing in Berat at night" fill priority sizes="100vw" />
-        </div>
-        <div className="hero-shade" />
-        <div className="hero-grid">
-          <p className="eyebrow hero-kicker">Berat, Albania · Traditional sweets since 1998</p>
-          <div className="hero-copy">
-            <p className="hero-pretitle">Pastry and ice cream in Berat</p>
-            <h1 id="hero-title">Made in<br /><em>Berat.</em></h1>
-            <p className="hero-intro">A pastry shop for traditional Albanian sweets, handmade bakllava, fresh cakes and ice cream in the old neighbourhood of Berat.</p>
-          </div>
-          <a className="text-link hero-link" href="#selection">Discover our selection <ArrowIcon /></a>
-          <div className="scroll-cue" aria-hidden="true"><span>Scroll to taste</span><i /></div>
-        </div>
-      </section>
+      <Hero />
 
       <main>
         <section className="manifesto section-shell" id="story">

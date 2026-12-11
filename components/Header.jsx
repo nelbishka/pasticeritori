@@ -8,7 +8,12 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    // Stay transparent while the pinned hero animation is on screen.
+    const onScroll = () => {
+      const hero = document.querySelector(".tori-hero");
+      const heroArea = hero?.closest(".pin-spacer") ?? hero;
+      setScrolled(heroArea ? heroArea.getBoundingClientRect().bottom <= 80 : window.scrollY > 50);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
