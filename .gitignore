@@ -43,3 +43,4 @@ next-env.d.ts
 
 # reference material for the hero (video, preview, notes); frames live in public/tori-hero
 /tori-hero/
+/tori-icecream/

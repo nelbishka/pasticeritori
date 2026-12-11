@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import GoogleReviews from "@/components/GoogleReviews";
 import Hero from "@/components/Hero";
+import IceCream from "@/components/IceCream";
 
 const pastries = [
   { name: "Bakllava", detail: "Walnut, filo, house syrup", image: "/bakllava.webp", className: "product-wide" },
@@ -49,17 +50,7 @@ export default function Home() {
       <Hero />
 
       <main>
-        <section className="manifesto section-shell" id="story">
-          <Reveal className="section-index"><span>01</span><p>Our philosophy</p></Reveal>
-          <Reveal className="manifesto-copy" delay={80}>
-            <p className="display-copy">Some recipes belong to a place. Ours belong to <em>Berat.</em></p>
-          </Reveal>
-          <Reveal className="manifesto-body" delay={160}>
-            <p>At Tori, familiar flavours meet patient hands. We make every tray and every slice in small batches, using the recipes we grew up with.</p>
-            <a href="#visit" className="text-link dark-link">Find our shop <ArrowIcon /></a>
-          </Reveal>
-          <div className="seal" aria-hidden="true"><span>Handmade</span><strong>T</strong><span>Every day</span></div>
-        </section>
+        <IceCream />
 
         <section className="selection" id="selection">
           <div className="selection-head section-shell">

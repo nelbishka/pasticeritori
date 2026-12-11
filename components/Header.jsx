@@ -26,7 +26,7 @@ export default function Header() {
         <Image src="/logo.png" alt="Pasticeri Tori" width={1400} height={750} priority />
       </a>
       <nav aria-label="Main navigation">
-        <a href="#story" onClick={close}>Story</a>
+        <a href="#akullore" onClick={close}>Ice cream</a>
         <a href="#selection" onClick={close}>Selection</a>
         <a href="#visit" onClick={close}>Visit</a>
       </nav>
