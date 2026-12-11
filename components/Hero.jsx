@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { WHATSAPP_URL } from "@/lib/site";
 
-// TODO: replace with the shop's real WhatsApp number (international format, digits only).
-const WHATSAPP_URL = "https://wa.me/355000000000";
 
 const FRAME_COUNT = 284;
 const PARALLEL_LOADS = 6;
