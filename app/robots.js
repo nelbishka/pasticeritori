@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site";
+
 export const dynamic = "force-static";
 
 export default function robots() {
@@ -6,7 +8,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://pasticeritori.netlify.app/sitemap.xml",
-    host: "https://pasticeritori.netlify.app",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

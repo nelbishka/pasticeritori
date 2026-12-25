@@ -52,12 +52,12 @@ export default function Header() {
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${open ? "menu-open" : ""}`}>
         <a href="#" className="brand" aria-label="Pasticeri Tori home">
-          <Image src="/logo.png" alt="Pasticeri Tori" width={1400} height={750} priority />
+          <Image src="/logo.webp" alt="Pasticeri Tori" width={1400} height={750} priority />
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {NAV_LINKS.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
-        <a href="#visit" className="header-cta">Berat, AL <span>↗</span></a>
+        <a href={MAPS_URL} target="_blank" rel="noreferrer" className="header-cta">Berat, AL <span>↗</span></a>
         <button
           ref={toggleRef}
           className="menu-toggle"

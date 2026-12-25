@@ -3,21 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-// Edit flavours here. Containers alternate cup / cone in this order.
-// ar = scoop image height / width (from the image file).
-const FLAVORS = [
-  { id: "vanilla", name: "Vanilje", text: "Klasikja. E butë, me kokrra vaniljeje.", bg: "#f6efe0", ar: 482 / 520 },
-  { id: "chocolate", name: "Çokollatë", text: "Kakao e pasur, kremoze deri në fund.", bg: "#efdfd2", ar: 501 / 520 },
-  { id: "almond", name: "Bajame", text: "Bajame të thekura dhe një fije karamel.", bg: "#f4e9d7", ar: 515 / 520 },
-  { id: "yogurt", name: "Kos", text: "I freskët, me mjaltë sipër.", bg: "#eef1ec", ar: 476 / 520 },
-  { id: "forest-fruits", name: "Fruta pylli", text: "Manaferra dhe salcë frutash pylli.", bg: "#f5dde7", ar: 548 / 520 },
-  { id: "dubai-chocolate", name: "Çokollatë Dubai", text: "Çokollatë, fëstëk dhe kadaif krokant.", bg: "#ebe2d3", ar: 484 / 520 },
-  { id: "pistachio", name: "Fëstëk", text: "Fëstëk i vërtetë, me copëza.", bg: "#e7edd4", ar: 508 / 520 },
-  { id: "lotus-biscuit", name: "Biskotë Lotus", text: "Karamel biskote dhe thërrime Lotus.", bg: "#f3e3cc", ar: 498 / 520 },
-  { id: "tiramisu", name: "Tiramisu", text: "Maskarpone, kafe dhe kakao.", bg: "#f0e6d6", ar: 487 / 520 },
-  { id: "ferrero-rocher", name: "Ferrero Rocher", text: "Lajthi, çokollatë dhe vafer.", bg: "#ecdcc9", ar: 519 / 520 },
-];
+import { FLAVORS } from "@/lib/menu";
 
 const N = FLAVORS.length;
 // Tallest stack (cone + scoop) is about 1.5 slot widths; see the sizes in globals.css.
@@ -121,7 +107,7 @@ export default function IceCream() {
             <div key={f.id} className={`ic-slot is-${kind}`} style={{ "--ar": f.ar }}>
               {/* eslint-disable @next/next/no-img-element */}
               <img className="ic-back" src={`/icecream/${kind}.webp`} alt="" />
-              <img className="ic-scoop" src={`/icecream/${f.id}.webp`} alt={`Akullore ${f.name}`} loading="lazy" />
+              <img className="ic-scoop" src={`/icecream/${f.id}.webp`} alt={`${f.en} ice cream at Pasticeri Tori, Berat`} lang="en" loading="lazy" />
               <img className="ic-front" src={`/icecream/${kind}.webp`} alt="" />
               {/* eslint-enable @next/next/no-img-element */}
             </div>
