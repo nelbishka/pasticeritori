@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCTS } from "@/lib/menu";
+import { stableViewportHeight } from "@/lib/viewport";
 
 // Sticker outline: scalloped like the gold cake board in the hero.
 const SCALLOP = "M96.50 50.00A6.95 6.95 0 0 1 94.62 63.10A6.95 6.95 0 0 1 89.12 75.14A6.95 6.95 0 0 1 80.45 85.14A6.95 6.95 0 0 1 69.32 92.30A6.95 6.95 0 0 1 56.62 96.03A6.95 6.95 0 0 1 43.38 96.03A6.95 6.95 0 0 1 30.68 92.30A6.95 6.95 0 0 1 19.55 85.14A6.95 6.95 0 0 1 10.88 75.14A6.95 6.95 0 0 1 5.38 63.10A6.95 6.95 0 0 1 3.50 50.00A6.95 6.95 0 0 1 5.38 36.90A6.95 6.95 0 0 1 10.88 24.86A6.95 6.95 0 0 1 19.55 14.86A6.95 6.95 0 0 1 30.68 7.70A6.95 6.95 0 0 1 43.38 3.97A6.95 6.95 0 0 1 56.62 3.97A6.95 6.95 0 0 1 69.32 7.70A6.95 6.95 0 0 1 80.45 14.86A6.95 6.95 0 0 1 89.12 24.86A6.95 6.95 0 0 1 94.62 36.90A6.95 6.95 0 0 1 96.50 50.00Z";
@@ -113,7 +114,7 @@ export default function Sweets() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${(N - 1) * window.innerHeight * SCROLL_PER_PRODUCT}`,
+          end: () => `+=${(N - 1) * stableViewportHeight() * SCROLL_PER_PRODUCT}`,
           pin: true,
           scrub: 0.3,
           snap: {
