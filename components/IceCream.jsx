@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FLAVORS } from "@/lib/menu";
+import { stableViewportHeight } from "@/lib/viewport";
 
 const N = FLAVORS.length;
 // Tallest stack (cone + scoop) is about 1.5 slot widths; see the sizes in globals.css.
@@ -28,7 +29,7 @@ export default function IceCream() {
     let sw = 0;
     const size = () => {
       const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      const vh = stableViewportHeight();
       const copyBottom = copy.offsetTop + copy.offsetHeight;
       const trackBottom = vh * 0.12;
       const room = vh - copyBottom - trackBottom - 24;
@@ -44,14 +45,14 @@ export default function IceCream() {
       gsap.set(labels[0], { opacity: 1, y: 0 });
       gsap.set(stage, { backgroundColor: FLAVORS[0].bg });
       if (reduce) gsap.set(scoops, { y: 0, rotation: 0 });
-      else gsap.set(scoops, { y: () => -window.innerHeight, rotation: -12, transformOrigin: "50% 100%" });
+      else gsap.set(scoops, { y: () => -stableViewportHeight(), rotation: -12, transformOrigin: "50% 100%" });
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${N * window.innerHeight * SCROLL_PER_FLAVOR}`,
+          end: () => `+=${N * stableViewportHeight() * SCROLL_PER_FLAVOR}`,
           pin: true,
           scrub: 0.3,
           invalidateOnRefresh: true,
@@ -77,10 +78,11 @@ export default function IceCream() {
       tl.to({}, { duration: 0.6 });
     }, stage);
 
-    const onResize = () => { size(); ScrollTrigger.refresh(); };
-    window.addEventListener("resize", onResize);
+    // ScrollTrigger refreshes on real resizes and skips the mobile address bar. Do not call
+    // refresh() on every resize: it rewinds the page to the top and back, which shows as a jump.
+    ScrollTrigger.addEventListener("refreshInit", size);
     return () => {
-      window.removeEventListener("resize", onResize);
+      ScrollTrigger.removeEventListener("refreshInit", size);
       ctx.revert();
     };
   }, []);

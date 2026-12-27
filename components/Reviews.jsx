@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RATING, REVIEWS, REVIEWS_URL, WRITE_REVIEW_URL } from "@/lib/reviews";
+import { stableViewportHeight } from "@/lib/viewport";
 
 const N = REVIEWS.length;
 const SCROLL_PER_REVIEW = 0.6; // screen heights
@@ -115,7 +116,7 @@ export default function Reviews() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${(N - 1) * window.innerHeight * SCROLL_PER_REVIEW}`,
+          end: () => `+=${(N - 1) * stableViewportHeight() * SCROLL_PER_REVIEW}`,
           pin: true,
           scrub: 0.3,
           snap: {
